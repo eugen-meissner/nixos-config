@@ -4,7 +4,7 @@
 sleep 2
 
 # Start swww-daemon if not running
-if ! pgrep -x "swww-daemon" > /dev/null; then
+if ! pgrep -x "awww-daemon" > /dev/null; then
     swww-daemon &
     # Wait for daemon to start and connect to wayland
     sleep 1

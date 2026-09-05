@@ -102,6 +102,17 @@ let
       esac
     '';
   };
+
+  # nixpkgs 26.05 renamed swww to awww. waypaper and the restore script still
+  # invoke `swww`/`swww-daemon`, so expose awww under the legacy names.
+  swww = pkgs.symlinkJoin {
+    name = "swww";
+    paths = [ pkgs.awww ];
+    postBuild = ''
+      ln -s awww $out/bin/swww
+      ln -s awww-daemon $out/bin/swww-daemon
+    '';
+  };
 in
 {
   home.packages = with pkgs; [
