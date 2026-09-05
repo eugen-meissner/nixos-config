@@ -40,11 +40,11 @@ in {
     rustfmt
     clippy
     claudeCode
-    nodePackages_latest.nodejs
-    nodePackages_latest.prettier
-    nodePackages_latest.typescript
-    nodePackages_latest.typescript-language-server
-    nodePackages_latest.vscode-langservers-extracted
+    nodejs_latest
+    prettier
+    typescript
+    typescript-language-server
+    vscode-langservers-extracted
     yarn
     python3
     python312Packages.ipython
@@ -60,7 +60,6 @@ in {
     terraform-ls
     texlab
     latexindent
-    redisinsight
   ];
 
   home.sessionVariables = {

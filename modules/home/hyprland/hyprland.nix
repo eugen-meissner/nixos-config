@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  ...
+}:
 let
   screenshot = pkgs.writeShellApplication {
     name = "screenshot";
@@ -122,10 +126,28 @@ in
     package = null;
     portalPackage = null;
 
+    # Hyprland 0.55 deprecates hyprlang in favor of Lua configs. Home Manager
+    # generates the hyprland.lua entry point; the per-concern sections below
+    # live in hyprland/*.lua (see binds.nix, settings.nix, ...) and are pulled
+    # in through extraConfig. extraConfig is emitted after the generated
+    # startup hook, so requires are evaluated after Home Manager's own
+    # hl.on("hyprland.start", ...) registration - which preserves the previous
+    # exec-once ordering (dbus/session bootstrap ran first).
+    configType = "lua";
+    extraConfig = ''
+      require("hyprland/variables")
+      require("hyprland/env_vars")
+      require("hyprland/monitors")
+      require("hyprland/look_and_feel")
+      require("hyprland/input")
+      require("hyprland/windowrules")
+      require("hyprland/keybindings")
+      require("hyprland/autostart")
+    '';
+
     xwayland = {
       enable = true;
     };
-    # enableNvidiaPatches = false;
     systemd.enable = true;
   };
 }

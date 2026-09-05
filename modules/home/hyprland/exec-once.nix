@@ -1,21 +1,28 @@
 { ... }:
 {
-  wayland.windowManager.hyprland.settings.exec-once = [
-    # "hash dbus-update-activation-environment 2>/dev/null"
-    "dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-    "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+  # Runs once on hyprland.start, replacing the old exec-once lines. The systemd
+  # / dbus session bootstrap (dbus-update-activation-environment +
+  # hyprland-session.target) is emitted by Home Manager's own startup hook
+  # (wayland.windowManager.hyprland.systemd.enable).
+  xdg.configFile."hypr/hyprland/autostart.lua".text = ''
+    -- Autostart: runs once on hyprland.start, replacing the old exec-once
+    -- lines. The home-manager dbus/systemd bootstrap is registered first by
+    -- Home Manager's generated startup hook, so these run afterwards (same
+    -- order as the previous config).
 
-    "hyprlock"
-    "hypridle"
+    hl.on("hyprland.start", function()
+    	hl.exec_cmd("hyprlock")
+    	hl.exec_cmd("hypridle")
 
-    "nm-applet &"
-    "poweralertd &"
-    "wl-clip-persist --clipboard both &"
-    "wl-paste --watch cliphist store &"
-    "waybar &"
-    "kanshi &"
-    "udiskie --automount --notify --smart-tray &"
-    "hyprctl setcursor Bibata-Modern-Ice 24 &"
-    "restore-wallpaper &"
-  ];
+    	hl.exec_cmd("nm-applet")
+    	hl.exec_cmd("poweralertd")
+    	hl.exec_cmd("wl-clip-persist --clipboard both")
+    	hl.exec_cmd("wl-paste --watch cliphist store")
+    	hl.exec_cmd("waybar")
+    	hl.exec_cmd("kanshi")
+    	hl.exec_cmd("udiskie --automount --notify --smart-tray")
+    	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
+    	hl.exec_cmd("restore-wallpaper")
+    end)
+  '';
 }

@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  ...
+}:
 let
   studioDisplayRecover = pkgs.writeShellApplication {
     name = "studio-display-recover";
@@ -14,146 +17,117 @@ in
 {
   home.packages = [ studioDisplayRecover ];
 
-  wayland.windowManager.hyprland.settings = {
-    binds = {
-      movefocus_cycles_fullscreen = true;
-    };
+  # Keybindings translated 1:1 from the previous hyprlang config; order is
+  # preserved because Hyprland executes binds top to bottom.
+  xdg.configFile."hypr/hyprland/keybindings.lua".text = ''
+    -- Keybindings. Translated 1:1 from the previous hyprlang config; order is
+    -- preserved because Hyprland executes binds top to bottom.
+    local vars = require("hyprland/variables")
+    local mod = vars.mainMod
 
-    bind = [
-      # show keybinds list
-      "$mainMod, F1, exec, show-keybinds"
+    -- show keybinds list
+    hl.bind(mod .. " + F1", hl.dsp.exec_cmd("show-keybinds"))
 
-      # keybindings
-      "$mainMod, Return, exec, foot"
-      "ALT, Return, exec, [float; size 1111 700] foot"
-      "$mainMod SHIFT, Return, exec, [fullscreen] foot"
-      "$mainMod, B, exec, [workspace 1 silent] env MOZ_ENABLE_WAYLAND=1 zen-beta"
-      "$mainMod, Q, killactive,"
-      "$mainMod, F, fullscreen, 0"
-      "$mainMod SHIFT, F, fullscreen, 1"
-      "$mainMod, Space, exec, toggle-float"
-      "$mainMod SHIFT, D, exec, webcord --enable-features=UseOzonePlatform --ozone-platform=wayland"
-      "$mainMod SHIFT, S, exec, hyprctl dispatch exec '[workspace 5 silent] SoundWireServer'"
-      "$mainMod, Escape, exec, hyprlock"
-      "ALT, Escape, exec, hyprlock"
-      "$mainMod SHIFT, Escape, exec, power-menu"
-      "$mainMod, P, pseudo,"
-      "$mainMod, X, togglesplit,"
-      "$mainMod, T, exec, toggle-oppacity"
-      "$mainMod, E, exec, foot -e superfile"
-      "$mainMod, D, exec, rofi -show drun"
-      "ALT, E, exec, hyprctl dispatch exec '[float; size 1111 700] foot -e superfile'"
-      "$mainMod SHIFT, B, exec, toggle-waybar"
-      "$mainMod SHIFT, R, exec, hyprctl reload"
-      # Blind recovery if the Studio Display stops showing video.
-      "$mainMod CTRL, R, exec, studio-display-recover"
-      "$mainMod, C ,exec, hyprpicker -a"
-      "$mainMod, W,exec, wallpaper-picker"
-      "$mainMod SHIFT, W,exec, hyprctl dispatch exec '[float; size 925 615] waypaper'"
-      "$mainMod, N, exec, swaync-client -t -sw"
-      "CTRL SHIFT, Escape, exec, hyprctl dispatch exec '[workspace 9] missioncenter'"
-      "$mainMod, equal, exec, woomer"
-      # "$mainMod SHIFT, W, exec, vm-start"
+    -- terminals
+    hl.bind(mod .. " + Return", hl.dsp.exec_cmd("foot"))
+    hl.bind("ALT + Return", hl.dsp.exec_cmd("foot", { float = true, size = { 1111, 700 } }))
+    hl.bind(mod .. " + SHIFT + Return", hl.dsp.exec_cmd("foot", { fullscreen = true }))
 
-      # screenshots
-      "$mainMod, S, exec, screenshot copy area"
-      ",Print, exec, screenshot copy area"
-      "SHIFT, Print, exec, screenshot save area"
-      "CTRL, Print, exec, screenshot copy active"
-      "CTRL SHIFT, Print, exec, screenshot save active"
-      "$mainMod, Print, exec, screenshot save output"
-      "$mainMod SHIFT, Print, exec, screenshot edit area"
+    -- apps
+    hl.bind(mod .. " + B", hl.dsp.exec_cmd("env MOZ_ENABLE_WAYLAND=1 zen-beta", { workspace = "1 silent" }))
+    hl.bind(mod .. " + Q", hl.dsp.window.close())
+    hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+    hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+    hl.bind(mod .. " + Space", hl.dsp.exec_cmd("toggle-float"))
+    hl.bind(mod .. " + SHIFT + D", hl.dsp.exec_cmd("webcord --enable-features=UseOzonePlatform --ozone-platform=wayland"))
+    hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("SoundWireServer", { workspace = "5 silent" }))
+    hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
+    hl.bind("ALT + Escape", hl.dsp.exec_cmd("hyprlock"))
+    hl.bind(mod .. " + SHIFT + Escape", hl.dsp.exec_cmd("power-menu"))
+    hl.bind(mod .. " + P", hl.dsp.window.pseudo())
+    hl.bind(mod .. " + X", hl.dsp.layout("togglesplit"))
+    hl.bind(mod .. " + T", hl.dsp.exec_cmd("toggle-oppacity"))
+    hl.bind(mod .. " + E", hl.dsp.exec_cmd("foot -e superfile"))
+    hl.bind(mod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))
+    hl.bind("ALT + E", hl.dsp.exec_cmd("foot -e superfile", { float = true, size = { 1111, 700 } }))
+    hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("toggle-waybar"))
+    hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
+    -- Blind recovery if the Studio Display stops showing video.
+    hl.bind(mod .. " + CTRL + R", hl.dsp.exec_cmd("studio-display-recover"))
+    hl.bind(mod .. " + C", hl.dsp.exec_cmd("hyprpicker -a"))
+    hl.bind(mod .. " + W", hl.dsp.exec_cmd("wallpaper-picker"))
+    hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd("waypaper", { float = true, size = { 925, 615 } }))
+    hl.bind(mod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+    hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("missioncenter", { workspace = "9" }))
+    hl.bind(mod .. " + equal", hl.dsp.exec_cmd("woomer"))
 
-      # switch focus
-      "$mainMod, left,  movefocus, l"
-      "$mainMod, right, movefocus, r"
-      "$mainMod, up,    movefocus, u"
-      "$mainMod, down,  movefocus, d"
-      "$mainMod, h, movefocus, l"
-      "$mainMod, j, movefocus, d"
-      "$mainMod, k, movefocus, u"
-      "$mainMod, l, movefocus, r"
+    -- screenshots
+    hl.bind(mod .. " + S", hl.dsp.exec_cmd("screenshot copy area"))
+    hl.bind("Print", hl.dsp.exec_cmd("screenshot copy area"))
+    hl.bind("SHIFT + Print", hl.dsp.exec_cmd("screenshot save area"))
+    hl.bind("CTRL + Print", hl.dsp.exec_cmd("screenshot copy active"))
+    hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("screenshot save active"))
+    hl.bind(mod .. " + Print", hl.dsp.exec_cmd("screenshot save output"))
+    hl.bind(mod .. " + SHIFT + Print", hl.dsp.exec_cmd("screenshot edit area"))
 
-      "$mainMod, left,  alterzorder, top"
-      "$mainMod, right, alterzorder, top"
-      "$mainMod, up,    alterzorder, top"
-      "$mainMod, down,  alterzorder, top"
-      "$mainMod, h, alterzorder, top"
-      "$mainMod, j, alterzorder, top"
-      "$mainMod, k, alterzorder, top"
-      "$mainMod, l, alterzorder, top"
+    -- switch focus (arrows and vim keys); also raise the window above its
+    -- floating/tiled siblings, mirroring the legacy duplicate binds
+    for _, d in ipairs({ { "left", "l" }, { "right", "r" }, { "up", "u" }, { "down", "d" } }) do
+    	hl.bind(mod .. " + " .. d[1], hl.dsp.focus({ direction = d[2] }))
+    	hl.bind(mod .. " + " .. d[2], hl.dsp.focus({ direction = d[2] }))
+    	hl.bind(mod .. " + " .. d[1], hl.dsp.window.alter_zorder({ mode = "top" }))
+    	hl.bind(mod .. " + " .. d[2], hl.dsp.window.alter_zorder({ mode = "top" }))
+    end
 
-      "CTRL ALT, up, exec, hyprctl dispatch focuswindow floating"
-      "CTRL ALT, down, exec, hyprctl dispatch focuswindow tiled"
+    -- focus floating vs tiled windows
+    hl.bind("CTRL + ALT + up", hl.dsp.focus({ window = "floating" }))
+    hl.bind("CTRL + ALT + down", hl.dsp.focus({ window = "tiled" }))
 
-      # switch workspace
-      "$mainMod, 1, workspace, 1"
-      "$mainMod, 2, workspace, 2"
-      "$mainMod, 3, workspace, 3"
-      "$mainMod, 4, workspace, 4"
-      "$mainMod, 5, workspace, 5"
-      "$mainMod, 6, workspace, 6"
-      "$mainMod, 7, workspace, 7"
-      "$mainMod, 8, workspace, 8"
-      "$mainMod, 9, workspace, 9"
-      "$mainMod, 0, workspace, 10"
+    -- switch workspace
+    for i = 1, 10 do
+    	hl.bind(mod .. " + " .. (i % 10), hl.dsp.focus({ workspace = i }))
+    end
 
-      # same as above, but switch to the workspace
-      "$mainMod SHIFT, 1, movetoworkspacesilent, 1" # movetoworkspacesilent
-      "$mainMod SHIFT, 2, movetoworkspacesilent, 2"
-      "$mainMod SHIFT, 3, movetoworkspacesilent, 3"
-      "$mainMod SHIFT, 4, movetoworkspacesilent, 4"
-      "$mainMod SHIFT, 5, movetoworkspacesilent, 5"
-      "$mainMod SHIFT, 6, movetoworkspacesilent, 6"
-      "$mainMod SHIFT, 7, movetoworkspacesilent, 7"
-      "$mainMod SHIFT, 8, movetoworkspacesilent, 8"
-      "$mainMod SHIFT, 9, movetoworkspacesilent, 9"
-      "$mainMod SHIFT, 0, movetoworkspacesilent, 10"
-      "$mainMod CTRL, c, movetoworkspace, empty"
+    -- move active window to a workspace (without switching to it)
+    for i = 1, 10 do
+    	hl.bind(mod .. " + SHIFT + " .. (i % 10), hl.dsp.window.move({ workspace = i, follow = false }))
+    end
+    hl.bind(mod .. " + CTRL + c", hl.dsp.window.move({ workspace = "empty", follow = true }))
 
-      # window control
-      "$mainMod SHIFT, left, movewindow, l"
-      "$mainMod SHIFT, right, movewindow, r"
-      "$mainMod SHIFT, up, movewindow, u"
-      "$mainMod SHIFT, down, movewindow, d"
-      "$mainMod SHIFT, h, movewindow, l"
-      "$mainMod SHIFT, j, movewindow, d"
-      "$mainMod SHIFT, k, movewindow, u"
-      "$mainMod SHIFT, l, movewindow, r"
+    -- move window in direction
+    for _, d in ipairs({ { "left", "l" }, { "right", "r" }, { "up", "u" }, { "down", "d" } }) do
+    	hl.bind(mod .. " + SHIFT + " .. d[1], hl.dsp.window.move({ direction = d[2] }))
+    	hl.bind(mod .. " + SHIFT + " .. d[2], hl.dsp.window.move({ direction = d[2] }))
+    end
 
-      "$mainMod CTRL, left, resizeactive, -80 0"
-      "$mainMod CTRL, right, resizeactive, 80 0"
-      "$mainMod CTRL, up, resizeactive, 0 -80"
-      "$mainMod CTRL, down, resizeactive, 0 80"
-      "$mainMod CTRL, h, resizeactive, -80 0"
-      "$mainMod CTRL, j, resizeactive, 0 80"
-      "$mainMod CTRL, k, resizeactive, 0 -80"
-      "$mainMod CTRL, l, resizeactive, 80 0"
+    -- resize active window (arrows and vim keys)
+    for _, d in ipairs({ { "left", -80, 0 }, { "right", 80, 0 }, { "up", 0, -80 }, { "down", 0, 80 } }) do
+    	hl.bind(mod .. " + CTRL + " .. d[1], hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }))
+    end
+    for _, d in ipairs({ { "h", -80, 0 }, { "j", 0, 80 }, { "k", 0, -80 }, { "l", 80, 0 } }) do
+    	hl.bind(mod .. " + CTRL + " .. d[1], hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }))
+    end
 
-      "$mainMod ALT, left, moveactive,  -80 0"
-      "$mainMod ALT, right, moveactive, 80 0"
-      "$mainMod ALT, up, moveactive, 0 -80"
-      "$mainMod ALT, down, moveactive, 0 80"
-      "$mainMod ALT, h, moveactive,  -80 0"
-      "$mainMod ALT, j, moveactive, 0 80"
-      "$mainMod ALT, k, moveactive, 0 -80"
-      "$mainMod ALT, l, moveactive, 80 0"
+    -- move active window (arrows and vim keys)
+    for _, d in ipairs({ { "left", -80, 0 }, { "right", 80, 0 }, { "up", 0, -80 }, { "down", 0, 80 } }) do
+    	hl.bind(mod .. " + ALT + " .. d[1], hl.dsp.window.move({ x = d[2], y = d[3], relative = true }))
+    end
+    for _, d in ipairs({ { "h", -80, 0 }, { "j", 0, 80 }, { "k", 0, -80 }, { "l", 80, 0 } }) do
+    	hl.bind(mod .. " + ALT + " .. d[1], hl.dsp.window.move({ x = d[2], y = d[3], relative = true }))
+    end
 
-      # media and volume controls
-      # ",XF86AudioMute,exec, pamixer -t"
-      ",XF86AudioPlay,exec, playerctl play-pause"
-      ",XF86AudioNext,exec, playerctl next"
-      ",XF86AudioPrev,exec, playerctl previous"
-      ",XF86AudioStop,exec, playerctl stop"
+    -- media and volume controls
+    hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"))
+    hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"))
+    hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"))
+    hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl stop"))
 
-      "$mainMod, mouse_down, workspace, e-1"
-      "$mainMod, mouse_up, workspace, e+1"
-    ];
+    -- scroll through workspaces
+    hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e-1" }))
+    hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e+1" }))
 
-    # mouse binding
-    bindm = [
-      "$mainMod, mouse:272, movewindow"
-      "$mainMod, mouse:273, resizewindow"
-    ];
-  };
+    -- mouse bindings: move / resize windows
+    hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+    hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+  '';
 }

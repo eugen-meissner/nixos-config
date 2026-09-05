@@ -14,7 +14,8 @@ in
         font = "Iosevka Nerd Font Mono:size=${if (host == "laptop") then "12" else "14"}";
       };
 
-      colors = {
+      # foot 1.27+ themes: dark palette lives in [colors-dark].
+      "colors-dark" = {
         alpha = 0.9;
         background = hex palette.bg;
         foreground = hex palette.fgBright;

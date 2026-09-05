@@ -1,5 +1,8 @@
 { ... }:
 {
+  # Global session environment (launched via systemd user environment). These
+  # are exported to every process in the graphical session by home-manager, so
+  # they intentionally live here and not only in Hyprland's hl.env.
   home.sessionVariables = {
     NIXOS_OZONE_WL = 1;
     __GL_GSYNC_ALLOWED = 0;
@@ -23,4 +26,37 @@
     GTK_THEME = "Colloid-Green-Dark-Gruvbox";
     GRIMBLAST_HIDE_CURSOR = 0;
   };
+
+  # Shared Lua constants used by the Hyprland config modules.
+  xdg.configFile."hypr/hyprland/variables.lua".text = ''
+    -- Shared configuration values used across modules.
+    return {
+    	mainMod = "SUPER",
+    }
+  '';
+
+  # Hyprland-scoped environment variables (complement home.sessionVariables
+  # for the processes Hyprland spawns itself).
+  xdg.configFile."hypr/hyprland/env_vars.lua".text = ''
+    -- Environment variables exported by Hyprland to the applications it
+    -- spawns. The full user environment is set by home-manager
+    -- (home.sessionVariables); only Hyprland-facing variables are repeated
+    -- here so the compositor always exports them regardless of how an
+    -- application was launched.
+
+    -- Cursor
+    hl.env("XCURSOR_SIZE", "24")
+    hl.env("HYPRCURSOR_SIZE", "24")
+    hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+
+    -- Qt / GTK
+    hl.env("QT_QPA_PLATFORM", "wayland")
+    hl.env("GDK_BACKEND", "wayland")
+    hl.env("MOZ_ENABLE_WAYLAND", "1")
+
+    -- Desktop session
+    hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+    hl.env("XDG_SESSION_TYPE", "wayland")
+    hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+  '';
 }

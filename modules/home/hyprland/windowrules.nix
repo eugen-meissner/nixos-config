@@ -1,85 +1,97 @@
 { ... }:
 {
-  wayland.windowManager.hyprland.settings = {
-    # Hyprland 0.52 syntax expects the rule first, followed by match parameters.
-    windowrule = [
-      "float, class:^(Viewnior)$"
-      "float, class:^(imv)$"
-      "float, class:^(mpv)$"
-      "tile, class:^(Aseprite)$"
-      "pin, class:^(rofi)$"
-      "pin, class:^(waypaper)$"
-      "float, title:^(Transmission)$"
-      "float, title:^(Volume Control)$"
-      "float, title:^(Firefox — Sharing Indicator)$"
-      "move 0 0, title:^(Firefox — Sharing Indicator)$"
-      "size 700 450, title:^(Volume Control)$"
-      "move 40 55%, title:^(Volume Control)$"
-      "float, title:^(Picture-in-Picture)$"
-      "opacity 1.0 1.0, title:^(Picture-in-Picture)$"
-      "pin, title:^(Picture-in-Picture)$"
-      "opacity 1.0 1.0, title:^(.*imv.*)$"
-      "opacity 1.0 1.0, title:^(.*mpv.*)$"
-      "opacity 1.0 1.0, class:^(Aseprite)$"
-      "opacity 1.0 1.0, class:^(Unity)$"
-      "opacity 1.0 1.0, class:^(zen)$"
-      "opacity 1.0 1.0, class:^(evince)$"
-      "workspace 1, class:^(zen-beta)$"
-      "workspace 3, class:^(evince)$"
-      "workspace 4, class:^(Gimp-2.10)$"
-      "workspace 4, class:^(Aseprite)$"
-      "workspace 5, class:^(Audacious)$"
-      "workspace 5, class:^(Spotify)$"
-      "workspace 8, class:^(com.obsproject.Studio)$"
-      "workspace 10, class:^(discord)$"
-      "workspace 10, class:^(WebCord)$"
-      "idleinhibit focus, class:^(mpv)$"
-      "idleinhibit fullscreen, class:^(firefox)$"
-      "float, class:^(org.gnome.Calculator)$"
-      "float, class:^(waypaper)$"
-      "float, class:^(zenity)$"
-      "size 850 500, class:^(zenity)$"
-      "size 725 330, class:^(SoundWireServer)$"
-      "float, class:^(org.gnome.FileRoller)$"
-      "float, class:^(org.pulseaudio.pavucontrol)$"
-      "float, class:^(SoundWireServer)$"
-      "float, class:^(.sameboy-wrapped)$"
-      "float, class:^(file_progress)$"
-      "float, class:^(confirm)$"
-      "float, class:^(dialog)$"
-      "float, class:^(download)$"
-      "float, class:^(notification)$"
-      "float, class:^(error)$"
-      "float, class:^(confirmreset)$"
-      "float, title:^(Open File)$"
-      "float, title:^(File Upload)$"
-      "float, title:^(branchdialog)$"
-      "float, title:^(Confirm to replace files)$"
-      "float, title:^(File Operation Progress)$"
-      "opacity 0.0 override, class:^(xwaylandvideobridge)$"
-      "noanim, class:^(xwaylandvideobridge)$"
-      "noinitialfocus, class:^(xwaylandvideobridge)$"
-      "maxsize 1 1, class:^(xwaylandvideobridge)$"
-      "noblur, class:^(xwaylandvideobridge)$"
-      "bordersize 0, floating:0, onworkspace:w[t1]"
-      "rounding 0, floating:0, onworkspace:w[t1]"
-      "bordersize 0, floating:0, onworkspace:w[tg1]"
-      "rounding 0, floating:0, onworkspace:w[tg1]"
-      "bordersize 0, floating:0, onworkspace:f[1]"
-      "rounding 0, floating:0, onworkspace:f[1]"
-    ];
+  # Window rules, workspace rules and layer rules. Rules are evaluated top to
+  # bottom; the order mirrors the previous config.
+  xdg.configFile."hypr/hyprland/windowrules.lua".text = ''
+    -- Window rules, workspace rules and layer rules.
+    -- Rules are evaluated top to bottom; the order mirrors the previous config.
 
-    # Layer rules use the namespace directly in Hyprland 0.52.
-    layerrule = [
-      "dimaround, rofi"
-      "dimaround, swaync-control-center"
-    ];
+    -- Floating / tiling by class
+    hl.window_rule({ match = { class = "^(Viewnior)$" }, float = true })
+    hl.window_rule({ match = { class = "^(imv)$" }, float = true })
+    hl.window_rule({ match = { class = "^(mpv)$" }, float = true })
+    hl.window_rule({ match = { class = "^(Aseprite)$" }, tile = true })
+    hl.window_rule({ match = { class = "^(rofi)$" }, pin = true })
+    hl.window_rule({ match = { class = "^(waypaper)$" }, pin = true })
 
-    # Workspace-specific gap overrides (variables section)
-    workspace = [
-      "w[t1], gapsout:0, gapsin:0"
-      "w[tg1], gapsout:0, gapsin:0"
-      "f[1], gapsout:0, gapsin:0"
-    ];
-  };
+    -- Floating and placement by title
+    hl.window_rule({ match = { title = "^(Transmission)$" }, float = true })
+    hl.window_rule({ match = { title = "^(Volume Control)$" }, float = true })
+    hl.window_rule({ match = { title = "^(Firefox — Sharing Indicator)$" }, float = true })
+    hl.window_rule({ match = { title = "^(Firefox — Sharing Indicator)$" }, move = { 0, 0 } })
+    hl.window_rule({ match = { title = "^(Volume Control)$" }, size = { 700, 450 } })
+    hl.window_rule({ match = { title = "^(Volume Control)$" }, move = { 40, "0.55 * monitor_h" } })
+    hl.window_rule({ match = { title = "^(Picture-in-Picture)$" }, float = true })
+    hl.window_rule({ match = { title = "^(Picture-in-Picture)$" }, opacity = "1.0 1.0" })
+    hl.window_rule({ match = { title = "^(Picture-in-Picture)$" }, pin = true })
+
+    -- Full opacity for media / image viewers
+    hl.window_rule({ match = { title = "^(.*imv.*)$" }, opacity = "1.0 1.0" })
+    hl.window_rule({ match = { title = "^(.*mpv.*)$" }, opacity = "1.0 1.0" })
+    hl.window_rule({ match = { class = "^(Aseprite)$" }, opacity = "1.0 1.0" })
+    hl.window_rule({ match = { class = "^(Unity)$" }, opacity = "1.0 1.0" })
+    hl.window_rule({ match = { class = "^(zen)$" }, opacity = "1.0 1.0" })
+    hl.window_rule({ match = { class = "^(evince)$" }, opacity = "1.0 1.0" })
+
+    -- Open apps on their designated workspace
+    hl.window_rule({ match = { class = "^(zen-beta)$" }, workspace = "1" })
+    hl.window_rule({ match = { class = "^(evince)$" }, workspace = "3" })
+    hl.window_rule({ match = { class = "^(Gimp-2.10)$" }, workspace = "4" })
+    hl.window_rule({ match = { class = "^(Aseprite)$" }, workspace = "4" })
+    hl.window_rule({ match = { class = "^(Audacious)$" }, workspace = "5" })
+    hl.window_rule({ match = { class = "^(Spotify)$" }, workspace = "5" })
+    hl.window_rule({ match = { class = "^(com.obsproject.Studio)$" }, workspace = "8" })
+    hl.window_rule({ match = { class = "^(discord)$" }, workspace = "10" })
+    hl.window_rule({ match = { class = "^(WebCord)$" }, workspace = "10" })
+
+    -- Idle inhibit for media
+    hl.window_rule({ match = { class = "^(mpv)$" }, idle_inhibit = "focus" })
+    hl.window_rule({ match = { class = "^(firefox)$" }, idle_inhibit = "fullscreen" })
+
+    -- Floating utility windows
+    hl.window_rule({ match = { class = "^(org.gnome.Calculator)$" }, float = true })
+    hl.window_rule({ match = { class = "^(waypaper)$" }, float = true })
+    hl.window_rule({ match = { class = "^(zenity)$" }, float = true })
+    hl.window_rule({ match = { class = "^(zenity)$" }, size = { 850, 500 } })
+    hl.window_rule({ match = { class = "^(SoundWireServer)$" }, size = { 725, 330 } })
+    hl.window_rule({ match = { class = "^(org.gnome.FileRoller)$" }, float = true })
+    hl.window_rule({ match = { class = "^(org.pulseaudio.pavucontrol)$" }, float = true })
+    hl.window_rule({ match = { class = "^(SoundWireServer)$" }, float = true })
+    hl.window_rule({ match = { class = "^(.sameboy-wrapped)$" }, float = true })
+
+    -- GTK file chooser dialogs
+    hl.window_rule({ match = { class = "^(file_progress)$" }, float = true })
+    hl.window_rule({ match = { class = "^(confirm)$" }, float = true })
+    hl.window_rule({ match = { class = "^(dialog)$" }, float = true })
+    hl.window_rule({ match = { class = "^(download)$" }, float = true })
+    hl.window_rule({ match = { class = "^(notification)$" }, float = true })
+    hl.window_rule({ match = { class = "^(error)$" }, float = true })
+    hl.window_rule({ match = { class = "^(confirmreset)$" }, float = true })
+    hl.window_rule({ match = { title = "^(Open File)$" }, float = true })
+    hl.window_rule({ match = { title = "^(File Upload)$" }, float = true })
+    hl.window_rule({ match = { title = "^(branchdialog)$" }, float = true })
+    hl.window_rule({ match = { title = "^(Confirm to replace files)$" }, float = true })
+    hl.window_rule({ match = { title = "^(File Operation Progress)$" }, float = true })
+
+    -- Fully hide the xwayland video bridge window
+    hl.window_rule({ match = { class = "^(xwaylandvideobridge)$" }, opacity = "0.0 override 0.0 override 0.0 override" })
+    hl.window_rule({ match = { class = "^(xwaylandvideobridge)$" }, no_anim = true })
+    hl.window_rule({ match = { class = "^(xwaylandvideobridge)$" }, no_initial_focus = true })
+    hl.window_rule({ match = { class = "^(xwaylandvideobridge)$" }, max_size = { 1, 1 } })
+    hl.window_rule({ match = { class = "^(xwaylandvideobridge)$" }, no_blur = true })
+
+    -- "Smart gaps": no borders or rounding when a tiled workspace holds one window
+    hl.window_rule({ match = { float = false, workspace = "w[t1]" }, border_size = 0, rounding = 0 })
+    hl.window_rule({ match = { float = false, workspace = "w[tg1]" }, border_size = 0, rounding = 0 })
+    hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0, rounding = 0 })
+
+    -- No gaps for single-window fullscreen-ish tiled workspaces
+    hl.workspace_rule({ workspace = "w[t1]", gaps_out = 0, gaps_in = 0 })
+    hl.workspace_rule({ workspace = "w[tg1]", gaps_out = 0, gaps_in = 0 })
+    hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
+
+    -- Dim behind launcher and control center layers
+    hl.layer_rule({ match = { namespace = "rofi" }, dim_around = true })
+    hl.layer_rule({ match = { namespace = "swaync-control-center" }, dim_around = true })
+  '';
 }
