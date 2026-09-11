@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
@@ -39,6 +39,7 @@
       package = pkgs.bibata-cursors;
       size = 24;
     };
+    gtk4.theme = config.gtk.theme;
   };
 
   home.pointerCursor = {
