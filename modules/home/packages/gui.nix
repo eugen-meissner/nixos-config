@@ -4,6 +4,7 @@
     chromium
     ledger-live-desktop
     linux-wallpaperengine
+    lutris
     mupen64plus
     obs-studio
     prismlauncher

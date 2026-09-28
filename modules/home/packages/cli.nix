@@ -41,7 +41,8 @@
     poweralertd
     udiskie                           # Automounter for removable media
     unzip
-    watchexec                         # run commands when files change
+    vulkan-tools                     # vulkaninfo; used by Lutris for GPU detection
+    watchexec                        # run commands when files change
     wget
     wl-clipboard                      # clipboard utils for wayland (wl-copy, wl-paste)
     xdg-utils

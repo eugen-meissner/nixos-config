@@ -103,7 +103,7 @@ in
 
           hide_input = false;
           fade_on_empty = false;
-          placeholder_text = ''<i><span foreground="${palette.fg}">Enter Password</span></i>'';
+          placeholder_text = ''<i><span foreground="#${palette.fg}">Enter Password</span></i>'';
 
           position = "0, ${if host == "laptop" then "50" else "200"}";
           halign = "center";
