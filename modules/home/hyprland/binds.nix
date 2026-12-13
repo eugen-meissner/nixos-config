@@ -72,9 +72,15 @@ in
 
     -- switch focus (arrows and vim keys); also raise the window above its
     -- floating/tiled siblings, mirroring the legacy duplicate binds
-    for _, d in ipairs({ { "left", "l" }, { "right", "r" }, { "up", "u" }, { "down", "d" } }) do
-    	hl.bind(mod .. " + " .. d[1], hl.dsp.focus({ direction = d[2] }))
-    	hl.bind(mod .. " + " .. d[2], hl.dsp.focus({ direction = d[2] }))
+    local dirs = {
+    	{ "left", "h", "l" },
+    	{ "right", "l", "r" },
+    	{ "up", "k", "u" },
+    	{ "down", "j", "d" },
+    }
+    for _, d in ipairs(dirs) do
+    	hl.bind(mod .. " + " .. d[1], hl.dsp.focus({ direction = d[3] }))
+    	hl.bind(mod .. " + " .. d[2], hl.dsp.focus({ direction = d[3] }))
     	hl.bind(mod .. " + " .. d[1], hl.dsp.window.alter_zorder({ mode = "top" }))
     	hl.bind(mod .. " + " .. d[2], hl.dsp.window.alter_zorder({ mode = "top" }))
     end
@@ -95,9 +101,9 @@ in
     hl.bind(mod .. " + CTRL + c", hl.dsp.window.move({ workspace = "empty", follow = true }))
 
     -- move window in direction
-    for _, d in ipairs({ { "left", "l" }, { "right", "r" }, { "up", "u" }, { "down", "d" } }) do
-    	hl.bind(mod .. " + SHIFT + " .. d[1], hl.dsp.window.move({ direction = d[2] }))
-    	hl.bind(mod .. " + SHIFT + " .. d[2], hl.dsp.window.move({ direction = d[2] }))
+    for _, d in ipairs(dirs) do
+    	hl.bind(mod .. " + SHIFT + " .. d[1], hl.dsp.window.move({ direction = d[3] }))
+    	hl.bind(mod .. " + SHIFT + " .. d[2], hl.dsp.window.move({ direction = d[3] }))
     end
 
     -- resize active window (arrows and vim keys)
