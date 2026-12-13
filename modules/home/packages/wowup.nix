@@ -1,10 +1,10 @@
 { pkgs, lib, ... }:
 let
-  version = "2.23.1";
+  version = "2.24.1";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/WowUp/WowUp/releases/download/v${version}/WowUp-${version}.AppImage";
-    hash = "sha256-BJgTnupkEKaGBRwyUOfaZqIGSUp86thzNs7tqTTwb0c=";
+    url = "https://github.com/WowUp/WowUp.CF/releases/download/v${version}/WowUp-CF-${version}.AppImage";
+    hash = "sha256-dK3fKTnS2jFAa3P0gI4WNjz8vbHaM7lOy+fBaD9vqxs=";
   };
 
   wowup = pkgs.appimageTools.wrapType2 {
@@ -29,15 +29,15 @@ in
   home.packages = [ wowup ];
 
   xdg.desktopEntries.wowup = {
-    name = "WowUp";
+    name = "WowUp CF";
     genericName = "World of Warcraft addon manager";
-    comment = "World of Warcraft addon updater";
+    comment = "World of Warcraft addon updater with CurseForge support";
     exec = "wowup --no-sandbox %U";
-    icon = "${extracted}/wowup.png";
+    icon = "${extracted}/wowup-cf.png";
     categories = [ "Game" ];
     terminal = false;
     settings = {
-      StartupWMClass = "WowUp";
+      StartupWMClass = "WowUp-CF";
     };
   };
 }
