@@ -2,6 +2,7 @@
 {
   home.packages = with pkgs; [
     chromium
+    discord
     ledger-live-desktop
     linux-wallpaperengine
     lutris
