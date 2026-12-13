@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+  config,
+  pkgs,
+  username,
+  ...
+}:
 let
   ollamaPackage = pkgs.ollama-vulkan;
 in
@@ -81,5 +86,11 @@ in
       acpi_call
       cpupower
     ];
+  };
+
+  home-manager.users.${username}.my = {
+    terminal.fontSize = 12;
+    hyprlock.layout = "compact";
+    waybar.showBattery = true;
   };
 }

@@ -3,6 +3,7 @@
   home.sessionPath = [ "$HOME/.local/bin" ];
 
   imports = [
+    ./options.nix                     # typed host/capability options
     ./audacious/audacious.nix         # music player
     ./zen-browser.nix                 # firefox based browser
     ./btop.nix                        # resouces monitor 

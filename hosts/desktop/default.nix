@@ -51,4 +51,14 @@
       RemainAfterExit = true;
     };
   };
+
+  home-manager.users.${username}.my = {
+    terminal.fontSize = 14;
+    hyprlock.layout = "desktop";
+    waybar = {
+      showDisk = true;
+      studioDisplayBrightness = true;
+    };
+    btop.rocmSupport = true;
+  };
 }

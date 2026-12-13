@@ -1,4 +1,4 @@
-{ host, ... }:
+{ config, ... }:
 let
   palette = import ../palette.nix;
   ansi = palette.ansi;
@@ -16,7 +16,7 @@ in
         "Iosevka Nerd Font Mono"
         "Iosevka Nerd Font"
       ];
-      font-size = "${if (host == "laptop") then "12" else "14"}";
+      font-size = toString config.my.terminal.fontSize;
       font-feature = [
         "calt"
         "cv66"

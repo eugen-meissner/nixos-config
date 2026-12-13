@@ -1,6 +1,24 @@
-{ host, ... }:
+{ config, ... }:
 let
   palette = import ../palette.nix;
+  isCompact = config.my.hyprlock.layout == "compact";
+  yPos =
+    if isCompact then
+      {
+        userBox = "120";
+        time = "-25";
+        date = "-225";
+        username = "134";
+        input = "50";
+      }
+    else
+      {
+        userBox = "270";
+        time = "-150";
+        date = "-350";
+        username = "284";
+        input = "200";
+      };
 in
 {
   programs.hyprlock = {
@@ -33,7 +51,7 @@ in
           color = "rgba(17, 24, 17, 0.33)";
           border_color = "rgba(156, 238, 168, 0.95)";
 
-          position = "0, ${if host == "laptop" then "120" else "270"}";
+          position = "0, ${yPos.userBox}";
           halign = "center";
           valign = "bottom";
         }
@@ -50,7 +68,7 @@ in
           shadow_passes = 3;
           color = "rgba(200, 232, 200, 0.9)";
 
-          position = "0, ${if host == "laptop" then "-25" else "-150"}";
+          position = "0, ${yPos.time}";
           halign = "center";
           valign = "top";
         }
@@ -64,7 +82,7 @@ in
           shadow_passes = 3;
           color = "rgba(156, 238, 168, 0.9)";
 
-          position = "0, ${if host == "laptop" then "-225" else "-350"}";
+          position = "0, ${yPos.date}";
           halign = "center";
           valign = "top";
         }
@@ -77,7 +95,7 @@ in
 
           color = "rgba(156, 238, 168, 1)";
 
-          position = "0, ${if host == "laptop" then "134" else "284"}";
+          position = "0, ${yPos.username}";
           halign = "center";
           valign = "bottom";
         }
@@ -105,7 +123,7 @@ in
           fade_on_empty = false;
           placeholder_text = ''<i><span foreground="#${palette.fg}">Enter Password</span></i>'';
 
-          position = "0, ${if host == "laptop" then "50" else "200"}";
+          position = "0, ${yPos.input}";
           halign = "center";
           valign = "bottom";
         }

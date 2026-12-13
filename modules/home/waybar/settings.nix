@@ -1,12 +1,12 @@
 {
-  host,
+  config,
   lib,
   pkgs,
   ...
 }:
 let
   palette = import ../palette.nix;
-  isDesktop = host == "desktop";
+  waybarCfg = config.my.waybar;
   studioDisplaySignal = 8;
   studioDisplayBrightness = lib.getExe (pkgs.writeShellApplication {
     name = "studio-display-brightness";
@@ -81,14 +81,14 @@ in
     ];
     modules-center = [ "clock" ];
     modules-right =
-      lib.optional isDesktop "disk"
+      lib.optional waybarCfg.showDisk "disk"
       ++ [ "wireplumber" ]
-      ++ lib.optional isDesktop "custom/studio-display-brightness"
+      ++ lib.optional waybarCfg.studioDisplayBrightness "custom/studio-display-brightness"
       ++ [
         "custom/blue-light"
         "network"
       ]
-      ++ lib.optional (!isDesktop) "battery"
+      ++ lib.optional waybarCfg.showBattery "battery"
       ++ [
         "hyprland/language"
         "custom/notification"
@@ -189,7 +189,7 @@ in
       on-click = "power-menu";
     };
   }
-  // lib.optionalAttrs (!isDesktop) {
+  // lib.optionalAttrs waybarCfg.showBattery {
     battery = {
       format = "<span foreground='${custom.yellow}'>{icon}</span> {capacity}%";
       format-icons = [
@@ -211,7 +211,7 @@ in
       tooltip-format = "{time}";
     };
   }
-  // lib.optionalAttrs isDesktop {
+  // lib.optionalAttrs waybarCfg.studioDisplayBrightness {
     "custom/studio-display-brightness" = {
       exec = "${studioDisplayBrightness} status";
       interval = 5;

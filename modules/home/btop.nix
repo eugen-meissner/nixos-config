@@ -1,4 +1,4 @@
-{ host, pkgs, ... }:
+{ config, pkgs, ... }:
 let
   palette = import ./palette.nix;
   c = i: builtins.elemAt palette.cava i;
@@ -7,7 +7,7 @@ in
   programs.btop = {
     enable = true;
     package = pkgs.btop.override {
-      rocmSupport = host == "desktop";
+      rocmSupport = config.my.btop.rocmSupport;
     };
 
     settings = {
