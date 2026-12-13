@@ -69,14 +69,14 @@ in
       padding: 1px;
     }
 
-    #pulseaudio, #custom-studio-display-brightness, #custom-blue-light, #network, #disk, #battery, #language, #custom-notification, #custom-power-menu {
+    #wireplumber, #custom-studio-display-brightness, #custom-blue-light, #network, #disk, #battery, #language, #custom-notification, #custom-power-menu {
       padding-left: 4px;
       padding-right: 4px;
       margin-right: 10px;
       color: ${fg};
     }
 
-    #pulseaudio, #custom-blue-light, #language, #custom-notification {
+    #wireplumber, #custom-blue-light, #language, #custom-notification {
       margin-left: 12px;
     }
 

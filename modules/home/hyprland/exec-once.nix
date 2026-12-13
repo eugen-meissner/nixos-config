@@ -18,7 +18,6 @@
     	hl.exec_cmd("poweralertd")
     	hl.exec_cmd("wl-clip-persist --clipboard both")
     	hl.exec_cmd("wl-paste --watch cliphist store")
-    	hl.exec_cmd("waybar")
     	hl.exec_cmd("kanshi")
     	hl.exec_cmd("udiskie --automount --notify --smart-tray")
     	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")

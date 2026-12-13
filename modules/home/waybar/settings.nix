@@ -82,12 +82,14 @@ in
     modules-center = [ "clock" ];
     modules-right =
       lib.optional isDesktop "disk"
-      ++ [ "pulseaudio" ]
+      ++ [ "wireplumber" ]
       ++ lib.optional isDesktop "custom/studio-display-brightness"
       ++ [
         "custom/blue-light"
         "network"
-        "battery"
+      ]
+      ++ lib.optional (!isDesktop) "battery"
+      ++ [
         "hyprland/language"
         "custom/notification"
         "custom/power-menu"
@@ -128,14 +130,11 @@ in
       icon-size = 20;
       spacing = 8;
     };
-    pulseaudio = {
-      format = "{icon} {volume}%";
+    wireplumber = {
+      format = "<span foreground='${blue}'> </span> {volume}%";
       format-muted = "<span foreground='${blue}'> </span> {volume}%";
-      format-icons = {
-        default = [ "<span foreground='${blue}'> </span>" ];
-      };
       scroll-step = 2;
-      on-click = "pamixer -t";
+      on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
       on-click-right =
         "hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd(\"ghostty -e wiremix\", {float = true, center = true, size = {950, 650}}))'";
     };
@@ -148,26 +147,6 @@ in
       interval = 2;
       on-click = "blue-light-toggle";
       on-click-right = "systemctl --user restart wlsunset.service";
-    };
-    battery = {
-      format = "<span foreground='${yellow}'>{icon}</span> {capacity}%";
-      format-icons = [
-        " "
-        " "
-        " "
-        " "
-        " "
-      ];
-      format-charging = "<span foreground='${yellow}'> </span>{capacity}%";
-      format-full = "<span foreground='${yellow}'> </span>{capacity}%";
-      format-warning = "<span foreground='${yellow}'> </span>{capacity}%";
-      interval = 5;
-      states = {
-        warning = 20;
-      };
-      format-time = "{H}h{M}m";
-      tooltip = true;
-      tooltip-format = "{time}";
     };
     "hyprland/language" = {
       tooltip = true;
@@ -208,6 +187,28 @@ in
       tooltip-format = "Power menu";
       format = "<span foreground='${red}'> </span>";
       on-click = "power-menu";
+    };
+  }
+  // lib.optionalAttrs (!isDesktop) {
+    battery = {
+      format = "<span foreground='${custom.yellow}'>{icon}</span> {capacity}%";
+      format-icons = [
+        " "
+        " "
+        " "
+        " "
+        " "
+      ];
+      format-charging = "<span foreground='${custom.yellow}'> </span>{capacity}%";
+      format-full = "<span foreground='${custom.yellow}'> </span>{capacity}%";
+      format-warning = "<span foreground='${custom.yellow}'> </span>{capacity}%";
+      interval = 5;
+      states = {
+        warning = 20;
+      };
+      format-time = "{H}h{M}m";
+      tooltip = true;
+      tooltip-format = "{time}";
     };
   }
   // lib.optionalAttrs isDesktop {
