@@ -33,16 +33,16 @@ rec {
 
   # ANSI terminal palette (foot, ghostty, cava, etc.)
   ansi = [
-    "#101410" #  0 black
-    red #  1 red
-    fgDim #  2 green
-    yellow #  3 yellow
-    blue #  4 blue
-    magenta #  5 magenta
-    cyan #  6 cyan
-    textPrimary #  7 white
-    textDisabled #  8 bright black
-    "#FF7B8A" #  9 bright red
+    "#101410" # 0 black
+    red # 1 red
+    fgDim # 2 green
+    yellow # 3 yellow
+    blue # 4 blue
+    magenta # 5 magenta
+    cyan # 6 cyan
+    textPrimary # 7 white
+    textDisabled # 8 bright black
+    "#FF7B8A" # 9 bright red
     fg # 10 bright green
     "#E8E0A0" # 11 bright yellow
     "#9FC8E8" # 12 bright blue

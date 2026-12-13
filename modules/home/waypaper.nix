@@ -5,8 +5,8 @@ let
   );
 in
 {
-  home.packages = with pkgs; [ 
-    waypaper 
+  home.packages = with pkgs; [
+    waypaper
     restoreWallpaper
   ];
 

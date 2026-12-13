@@ -1,7 +1,7 @@
 { ... }:
 let
   palette = import ./palette.nix;
-  cava = palette.cava;
+  inherit (palette) cava;
   c = i: builtins.elemAt cava i;
 in
 {

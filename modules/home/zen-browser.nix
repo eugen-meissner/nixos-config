@@ -1,4 +1,9 @@
-{ inputs, pkgs, lib, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  ...
+}:
 let
   system = pkgs.stdenv.hostPlatform.system;
   zenPkg = inputs.zen-browser.packages.${system}.beta;
