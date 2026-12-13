@@ -5,6 +5,14 @@
     ./../../modules/core
   ];
 
+  # Company OpenVPN connections are managed from the network applet.
+  networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
+  environment.systemPackages = [ pkgs.openvpn ];
+
+  # Route company DNS domains to the VPN while retaining LAN/Tailscale DNS.
+  networking.networkmanager.dns = "systemd-resolved";
+  services.resolved.enable = true;
+
   # This installation was first created with NixOS 25.05.
   system.stateVersion = lib.mkForce "25.05";
 
