@@ -11,7 +11,7 @@ let
     # Get source from the flake input
     src = inputs.superfile;
     # Vendor hash calculated by Nix (from the error message)
-    vendorHash = "sha256-nkKvb62+tv44iX7gPpDpinL1vqEkOhGyAen87O+qZnM=";
+    vendorHash = "sha256-9hVKhAGpmAi17wtX970rBSKjozq67ZxBmDRt5gUS37A=";
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postFixup = ''
       wrapProgram $out/bin/superfile \
