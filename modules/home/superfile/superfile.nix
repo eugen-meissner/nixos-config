@@ -1,29 +1,12 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 let
-  system = pkgs.stdenv.hostPlatform.system;
   palette = import ../palette.nix;
-  pdfPreviewDeps = [ pkgs.poppler-utils ];
-  # Build superfile using buildGoModule to handle dependencies properly
-  # This avoids the vendor directory issues with the flake's build
-  superfile = (pkgs.buildGoModule.override { go = pkgs.go_1_26; }) rec {
-    pname = "superfile";
-    version = "1.5.0";
-    # Get source from the flake input
-    src = inputs.superfile;
-    # Vendor hash calculated by Nix (from the error message)
-    vendorHash = "sha256-9hVKhAGpmAi17wtX970rBSKjozq67ZxBmDRt5gUS37A=";
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postFixup = ''
-      wrapProgram $out/bin/superfile \
-        --prefix PATH : ${pkgs.lib.makeBinPath pdfPreviewDeps}
-    '';
-    doCheck = false;
-  };
 in
 {
   home.packages = [
-    superfile
-  ] ++ pdfPreviewDeps;
+    pkgs.local.superfile
+    pkgs.poppler-utils
+  ];
 
   xdg.desktopEntries.superfile = {
     name = "Superfile";

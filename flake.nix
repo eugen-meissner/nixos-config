@@ -28,30 +28,48 @@
   };
 
   outputs =
-    { nixpkgs, self, ... }@inputs:
+    { nixpkgs, ... }@inputs:
     let
       username = "em";
       system = "x86_64-linux";
+      overlay = import ./overlays inputs;
+
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+        overlays = [ overlay ];
+      };
+
+      mkHost =
+        host:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [
+            { nixpkgs.overlays = [ overlay ]; }
+            ./hosts/${host}
+          ];
+          specialArgs = {
+            inherit host inputs username;
+          };
+        };
     in
     {
       nixosConfigurations = {
-        desktop = nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [ ./hosts/desktop ];
-          specialArgs = {
-            host = "desktop";
-            inherit self inputs username;
-          };
-        };
+        desktop = mkHost "desktop";
+        laptop = mkHost "laptop";
+      };
 
-        laptop = nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [ ./hosts/laptop ];
-          specialArgs = {
-            host = "laptop";
-            inherit self inputs username;
-          };
-        };
+      packages.${system} = pkgs.local;
+
+      formatter.${system} = pkgs.nixfmt;
+
+      devShells.${system}.default = pkgs.mkShell {
+        packages = with pkgs; [
+          deadnix
+          nixfmt
+          nvd
+          statix
+        ];
       };
     };
 }

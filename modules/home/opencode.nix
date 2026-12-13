@@ -1,6 +1,4 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 {
-  home.packages = [
-    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode
-  ];
+  home.packages = [ pkgs.unstable.opencode ];
 }
