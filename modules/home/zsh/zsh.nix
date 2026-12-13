@@ -2,13 +2,11 @@
 {
   programs.zsh = {
     enable = true;
-    # enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
-    oh-my-zsh = { # "ohMyZsh" without Home Manager
+    oh-my-zsh = {
       enable = true;
-      # plugins = [ "git" "thefuck" ];
       theme = "robbyrussell";
     };
 
@@ -36,18 +34,11 @@
     ];
 
     completionInit = ''
-      # Load Zsh modules
-      # zmodload zsh/zle
-      # zmodload zsh/zpty
-      # zmodload zsh/complist
-
       # Initialize colors
       autoload -Uz colors
       colors
 
-      # Initialize completion system
-      # autoload -U compinit
-      # compinit
+      # Include hidden files in completion matches
       _comp_options+=(globdots)
 
       # Load edit-command-line for ZLE

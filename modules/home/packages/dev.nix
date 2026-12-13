@@ -29,6 +29,7 @@ in
     rustfmt
     clippy
     pkgs.local.claude-code
+    pkgs.unstable.opencode
     nodejs_latest
     prettier
     typescript

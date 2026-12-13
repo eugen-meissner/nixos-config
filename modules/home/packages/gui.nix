@@ -1,7 +1,9 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    audacious
     chromium
+    dbeaver-bin
     discord
     ledger-live-desktop
     linux-wallpaperengine
@@ -11,6 +13,7 @@
     prismlauncher
     rpcs3
     (retroarch.withCores (cores: with cores; [ ppsspp ]))
+    pkgs.unstable.signal-desktop
     teamspeak6-client
     transmission_4-gtk
     thunderbird

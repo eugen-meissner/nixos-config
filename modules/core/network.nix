@@ -1,7 +1,7 @@
 { pkgs, host, ... }:
 {
   networking = {
-    hostName = "${host}";
+    hostName = host;
     networkmanager.enable = true;
     firewall = {
       enable = true;

@@ -106,20 +106,18 @@ in
     	hl.bind(mod .. " + SHIFT + " .. d[2], hl.dsp.window.move({ direction = d[3] }))
     end
 
-    -- resize active window (arrows and vim keys)
-    for _, d in ipairs({ { "left", -80, 0 }, { "right", 80, 0 }, { "up", 0, -80 }, { "down", 0, 80 } }) do
-    	hl.bind(mod .. " + CTRL + " .. d[1], hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }))
-    end
-    for _, d in ipairs({ { "h", -80, 0 }, { "j", 0, 80 }, { "k", 0, -80 }, { "l", 80, 0 } }) do
-    	hl.bind(mod .. " + CTRL + " .. d[1], hl.dsp.window.resize({ x = d[2], y = d[3], relative = true }))
-    end
-
-    -- move active window (arrows and vim keys)
-    for _, d in ipairs({ { "left", -80, 0 }, { "right", 80, 0 }, { "up", 0, -80 }, { "down", 0, 80 } }) do
-    	hl.bind(mod .. " + ALT + " .. d[1], hl.dsp.window.move({ x = d[2], y = d[3], relative = true }))
-    end
-    for _, d in ipairs({ { "h", -80, 0 }, { "j", 0, 80 }, { "k", 0, -80 }, { "l", 80, 0 } }) do
-    	hl.bind(mod .. " + ALT + " .. d[1], hl.dsp.window.move({ x = d[2], y = d[3], relative = true }))
+    -- resize and move active window (arrows and vim keys)
+    local offsets = {
+    	{ "left", "h", -80, 0 },
+    	{ "right", "l", 80, 0 },
+    	{ "up", "k", 0, -80 },
+    	{ "down", "j", 0, 80 },
+    }
+    for _, d in ipairs(offsets) do
+    	hl.bind(mod .. " + CTRL + " .. d[1], hl.dsp.window.resize({ x = d[3], y = d[4], relative = true }))
+    	hl.bind(mod .. " + CTRL + " .. d[2], hl.dsp.window.resize({ x = d[3], y = d[4], relative = true }))
+    	hl.bind(mod .. " + ALT + " .. d[1], hl.dsp.window.move({ x = d[3], y = d[4], relative = true }))
+    	hl.bind(mod .. " + ALT + " .. d[2], hl.dsp.window.move({ x = d[3], y = d[4], relative = true }))
     end
 
     -- media and volume controls
