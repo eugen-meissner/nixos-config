@@ -5,6 +5,7 @@ inputs: final: prev: {
   };
 
   local = {
+    antigravity-cli = final.callPackage ../pkgs/antigravity-cli.nix { };
     claude-code = final.callPackage ../pkgs/claude-code.nix {
       inherit (prev) claude-code;
     };
