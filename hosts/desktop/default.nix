@@ -5,6 +5,8 @@
     ./../../modules/core
   ];
 
+  services.udev.packages = [ pkgs.asdbctl ];
+
   # Company OpenVPN connections are managed from the network applet.
   networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
   environment.systemPackages = [ pkgs.openvpn ];

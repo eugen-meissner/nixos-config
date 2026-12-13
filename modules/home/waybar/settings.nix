@@ -1,6 +1,51 @@
-{ host, ... }:
+{
+  host,
+  lib,
+  pkgs,
+  ...
+}:
 let
   palette = import ../palette.nix;
+  isDesktop = host == "desktop";
+  studioDisplaySignal = 8;
+  studioDisplayBrightness = lib.getExe (pkgs.writeShellApplication {
+    name = "studio-display-brightness";
+    runtimeInputs = with pkgs; [
+      asdbctl
+      procps
+      util-linux
+      zenity
+    ];
+    text = ''
+      get_brightness() {
+        local response
+        response=$(asdbctl get 2>/dev/null) || return 1
+        [[ "$response" =~ ^brightness[[:space:]]([0-9]{1,3})$ ]] || return 1
+        printf '%s\n' "''${BASH_REMATCH[1]}"
+      }
+
+      change_brightness() {
+        flock "$XDG_RUNTIME_DIR/studio-display-brightness.lock" asdbctl "$@"
+        pkill -RTMIN+${toString studioDisplaySignal} -u "$UID" -x 'waybar|\.waybar-wrapped' || true
+      }
+
+      case "$1" in
+        status)
+          level=$(get_brightness) || exit 0
+          printf '%s%%\n' "$level"
+          ;;
+        up|down)
+          change_brightness "$1" --step 2
+          ;;
+        slider)
+          level=$(get_brightness) || exit 0
+          selection=$(zenity --scale --title="Studio Display" --text="Brightness (%)" \
+            --min-value=0 --max-value=100 --value="$level" --ok-label=Apply) || exit 0
+          change_brightness set "$selection"
+          ;;
+      esac
+    '';
+  });
   custom = {
     font = "Maple Mono";
     font_size = "18px";
@@ -35,16 +80,18 @@ in
       "tray"
     ];
     modules-center = [ "clock" ];
-    modules-right = [
-      (if (host == "desktop") then "disk" else "")
-      "pulseaudio"
-      "custom/blue-light"
-      "network"
-      "battery"
-      "hyprland/language"
-      "custom/notification"
-      "custom/power-menu"
-    ];
+    modules-right =
+      lib.optional isDesktop "disk"
+      ++ [ "pulseaudio" ]
+      ++ lib.optional isDesktop "custom/studio-display-brightness"
+      ++ [
+        "custom/blue-light"
+        "network"
+        "battery"
+        "hyprland/language"
+        "custom/notification"
+        "custom/power-menu"
+      ];
     clock = {
       calendar = {
         format = {
@@ -161,6 +208,19 @@ in
       tooltip-format = "Power menu";
       format = "<span foreground='${red}'> </span>";
       on-click = "power-menu";
+    };
+  }
+  // lib.optionalAttrs isDesktop {
+    "custom/studio-display-brightness" = {
+      exec = "${studioDisplayBrightness} status";
+      interval = 5;
+      signal = studioDisplaySignal;
+      exec-on-event = false;
+      format = "<span foreground='${custom.yellow}'>󰃠 </span>{}";
+      tooltip-format = "Studio Display brightness\nScroll to adjust · Right-click for slider";
+      on-scroll-up = "${studioDisplayBrightness} up";
+      on-scroll-down = "${studioDisplayBrightness} down";
+      on-click-right = "${studioDisplayBrightness} slider";
     };
   };
 }

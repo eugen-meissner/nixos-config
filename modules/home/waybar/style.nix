@@ -69,7 +69,7 @@ in
       padding: 1px;
     }
 
-    #pulseaudio, #custom-blue-light, #network, #disk, #battery, #language, #custom-notification, #custom-power-menu {
+    #pulseaudio, #custom-studio-display-brightness, #custom-blue-light, #network, #disk, #battery, #language, #custom-notification, #custom-power-menu {
       padding-left: 4px;
       padding-right: 4px;
       margin-right: 10px;
