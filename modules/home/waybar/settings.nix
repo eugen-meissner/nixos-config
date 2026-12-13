@@ -8,65 +8,49 @@ let
   palette = import ../palette.nix;
   waybarCfg = config.my.waybar;
   studioDisplaySignal = 8;
-  studioDisplayBrightness = lib.getExe (pkgs.writeShellApplication {
-    name = "studio-display-brightness";
-    runtimeInputs = with pkgs; [
-      asdbctl
-      procps
-      util-linux
-      zenity
-    ];
-    text = ''
-      get_brightness() {
-        local response
-        response=$(asdbctl get 2>/dev/null) || return 1
-        [[ "$response" =~ ^brightness[[:space:]]([0-9]{1,3})$ ]] || return 1
-        printf '%s\n' "''${BASH_REMATCH[1]}"
-      }
+  studioDisplayBrightness = lib.getExe (
+    pkgs.writeShellApplication {
+      name = "studio-display-brightness";
+      runtimeInputs = with pkgs; [
+        asdbctl
+        procps
+        util-linux
+        zenity
+      ];
+      text = ''
+        get_brightness() {
+          local response
+          response=$(asdbctl get 2>/dev/null) || return 1
+          [[ "$response" =~ ^brightness[[:space:]]([0-9]{1,3})$ ]] || return 1
+          printf '%s\n' "''${BASH_REMATCH[1]}"
+        }
 
-      change_brightness() {
-        flock "$XDG_RUNTIME_DIR/studio-display-brightness.lock" asdbctl "$@"
-        pkill -RTMIN+${toString studioDisplaySignal} -u "$UID" -x 'waybar|\.waybar-wrapped' || true
-      }
+        change_brightness() {
+          flock "$XDG_RUNTIME_DIR/studio-display-brightness.lock" asdbctl "$@"
+          pkill -RTMIN+${toString studioDisplaySignal} -u "$UID" -x 'waybar|\.waybar-wrapped' || true
+        }
 
-      case "$1" in
-        status)
-          level=$(get_brightness) || exit 0
-          printf '%s%%\n' "$level"
-          ;;
-        up|down)
-          change_brightness "$1" --step 2
-          ;;
-        slider)
-          level=$(get_brightness) || exit 0
-          selection=$(zenity --scale --title="Studio Display" --text="Brightness (%)" \
-            --min-value=0 --max-value=100 --value="$level" --ok-label=Apply) || exit 0
-          change_brightness set "$selection"
-          ;;
-      esac
-    '';
-  });
-  custom = {
-    font = "Maple Mono";
-    font_size = "18px";
-    font_weight = "bold";
-    text_color = palette.fg;
-    background_0 = palette.bg;
-    background_1 = palette.bgAlt;
-    border_color = palette.fg;
-    red = palette.critical;
-    green = palette.fg;
-    yellow = palette.yellow;
-    blue = palette.blue;
-    magenta = palette.magenta;
-    cyan = palette.cyan;
-    orange = palette.orange;
-    opacity = "1";
-    indicator_height = "2px";
-  };
+        case "$1" in
+          status)
+            level=$(get_brightness) || exit 0
+            printf '%s%%\n' "$level"
+            ;;
+          up|down)
+            change_brightness "$1" --step 2
+            ;;
+          slider)
+            level=$(get_brightness) || exit 0
+            selection=$(zenity --scale --title="Studio Display" --text="Brightness (%)" \
+              --min-value=0 --max-value=100 --value="$level" --ok-label=Apply) || exit 0
+            change_brightness set "$selection"
+            ;;
+        esac
+      '';
+    }
+  );
 in
 {
-  programs.waybar.settings.mainBar = with custom; {
+  programs.waybar.settings.mainBar = {
     position = "top";
     layer = "top";
     height = 28;
@@ -97,7 +81,7 @@ in
     clock = {
       calendar = {
         format = {
-          today = "<span color='#9CEEA8'><b>{}</b></span>";
+          today = "<span color='${palette.fg}'><b>{}</b></span>";
         };
       };
       format = "  {:%H:%M}";
@@ -114,29 +98,27 @@ in
       sort-by-number = true;
     };
     disk = {
-      # path = "/";
-      format = "<span foreground='${orange}'>󰋊 </span>{percentage_used}%";
+      format = "<span foreground='${palette.orange}'>󰋊 </span>{percentage_used}%";
       interval = 60;
       on-click-right = "hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd(\"kitty --override font_size=14 --title float_kitty btop\", {float = true, center = true, size = {950, 650}}))'";
     };
     network = {
-      format-wifi = "<span foreground='${magenta}'> </span> {signalStrength}%";
-      format-ethernet = "<span foreground='${magenta}'>󰀂 </span>";
+      format-wifi = "<span foreground='${palette.magenta}'> </span> {signalStrength}%";
+      format-ethernet = "<span foreground='${palette.magenta}'>󰀂 </span>";
       tooltip-format = "Connected to {essid} {ifname} via {gwaddr}";
       format-linked = "{ifname} (No IP)";
-      format-disconnected = "<span foreground='${magenta}'>󰖪 </span>";
+      format-disconnected = "<span foreground='${palette.magenta}'>󰖪 </span>";
     };
     tray = {
       icon-size = 20;
       spacing = 8;
     };
     wireplumber = {
-      format = "<span foreground='${blue}'> </span> {volume}%";
-      format-muted = "<span foreground='${blue}'> </span> {volume}%";
+      format = "<span foreground='${palette.blue}'> </span> {volume}%";
+      format-muted = "<span foreground='${palette.blue}'> </span> {volume}%";
       scroll-step = 2;
       on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-      on-click-right =
-        "hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd(\"ghostty -e wiremix\", {float = true, center = true, size = {950, 650}}))'";
+      on-click-right = "hyprctl eval 'hl.dispatch(hl.dsp.exec_cmd(\"ghostty -e wiremix\", {float = true, center = true, size = {950, 650}}))'";
     };
     "custom/blue-light" = {
       return-type = "json";
@@ -151,7 +133,7 @@ in
     "hyprland/language" = {
       tooltip = true;
       tooltip-format = "Keyboard layout";
-      format = "<span foreground='${text_color}'> </span> {}";
+      format = "<span foreground='${palette.fg}'> </span> {}";
       format-en = "US";
       on-click = "hyprctl switchxkblayout at-translated-set-2-keyboard next";
     };
@@ -166,13 +148,13 @@ in
       tooltip-format = "Notifications";
       format = "{icon}";
       format-icons = {
-        notification = "<span foreground='${text_color}'><sup></sup></span>";
+        notification = "<span foreground='${palette.fg}'><sup></sup></span>";
         none = "";
-        dnd-notification = "<span foreground='${text_color}'><sup></sup></span>";
+        dnd-notification = "<span foreground='${palette.fg}'><sup></sup></span>";
         dnd-none = "";
-        inhibited-notification = "<span foreground='${text_color}'><sup></sup></span>";
+        inhibited-notification = "<span foreground='${palette.fg}'><sup></sup></span>";
         inhibited-none = "";
-        dnd-inhibited-notification = "<span foreground='${text_color}'><sup></sup></span>";
+        dnd-inhibited-notification = "<span foreground='${palette.fg}'><sup></sup></span>";
         dnd-inhibited-none = "";
       };
       return-type = "json";
@@ -185,13 +167,13 @@ in
     "custom/power-menu" = {
       tooltip = true;
       tooltip-format = "Power menu";
-      format = "<span foreground='${red}'> </span>";
+      format = "<span foreground='${palette.critical}'> </span>";
       on-click = "power-menu";
     };
   }
   // lib.optionalAttrs waybarCfg.showBattery {
     battery = {
-      format = "<span foreground='${custom.yellow}'>{icon}</span> {capacity}%";
+      format = "<span foreground='${palette.yellow}'>{icon}</span> {capacity}%";
       format-icons = [
         " "
         " "
@@ -199,9 +181,9 @@ in
         " "
         " "
       ];
-      format-charging = "<span foreground='${custom.yellow}'> </span>{capacity}%";
-      format-full = "<span foreground='${custom.yellow}'> </span>{capacity}%";
-      format-warning = "<span foreground='${custom.yellow}'> </span>{capacity}%";
+      format-charging = "<span foreground='${palette.yellow}'> </span>{capacity}%";
+      format-full = "<span foreground='${palette.yellow}'> </span>{capacity}%";
+      format-warning = "<span foreground='${palette.yellow}'> </span>{capacity}%";
       interval = 5;
       states = {
         warning = 20;
@@ -217,7 +199,7 @@ in
       interval = 5;
       signal = studioDisplaySignal;
       exec-on-event = false;
-      format = "<span foreground='${custom.yellow}'>󰃠 </span>{}";
+      format = "<span foreground='${palette.yellow}'>󰃠 </span>{}";
       tooltip-format = "Studio Display brightness\nScroll to adjust · Right-click for slider";
       on-scroll-up = "${studioDisplayBrightness} up";
       on-scroll-down = "${studioDisplayBrightness} down";

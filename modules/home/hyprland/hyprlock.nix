@@ -48,8 +48,8 @@ in
 
           rounding = 0;
           border_size = 2;
-          color = "rgba(17, 24, 17, 0.33)";
-          border_color = "rgba(156, 238, 168, 0.95)";
+          color = palette.rgba palette.bgElevRgb "0.33";
+          border_color = palette.rgba palette.fgRgb "0.95";
 
           position = "0, ${yPos.userBox}";
           halign = "center";
@@ -66,7 +66,7 @@ in
           font_family = "Maple Mono Bold";
 
           shadow_passes = 3;
-          color = "rgba(200, 232, 200, 0.9)";
+          color = palette.rgba palette.textPrimaryRgb "0.9";
 
           position = "0, ${yPos.time}";
           halign = "center";
@@ -80,7 +80,7 @@ in
           font_family = "Maple Mono";
 
           shadow_passes = 3;
-          color = "rgba(156, 238, 168, 0.9)";
+          color = palette.rgba palette.fgRgb "0.9";
 
           position = "0, ${yPos.date}";
           halign = "center";
@@ -93,7 +93,7 @@ in
           font_size = 15;
           font_family = "Maple Mono Bold";
 
-          color = "rgba(156, 238, 168, 1)";
+          color = palette.rgba palette.fgRgb "1";
 
           position = "0, ${yPos.username}";
           halign = "center";
@@ -109,19 +109,19 @@ in
 
           dots_spacing = 0.4;
 
-          font_color = "rgba(200, 232, 200, 0.9)";
+          font_color = palette.rgba palette.textPrimaryRgb "0.9";
           font_family = "Maple Mono Bold";
 
-          outer_color = "rgba(156, 238, 168, 0.95)";
-          inner_color = "rgba(17, 24, 17, 0.33)";
-          check_color = "rgba(156, 238, 168, 0.95)";
-          fail_color = "rgba(240, 113, 107, 0.95)";
-          capslock_color = "rgba(216, 200, 120, 0.95)";
-          bothlock_color = "rgba(216, 200, 120, 0.95)";
+          outer_color = palette.rgba palette.fgRgb "0.95";
+          inner_color = palette.rgba palette.bgElevRgb "0.33";
+          check_color = palette.rgba palette.fgRgb "0.95";
+          fail_color = palette.rgba palette.criticalRgb "0.95";
+          capslock_color = palette.rgba palette.yellowRgb "0.95";
+          bothlock_color = palette.rgba palette.yellowRgb "0.95";
 
           hide_input = false;
           fade_on_empty = false;
-          placeholder_text = ''<i><span foreground="#${palette.fg}">Enter Password</span></i>'';
+          placeholder_text = ''<i><span foreground="${palette.fg}">Enter Password</span></i>'';
 
           position = "0, ${yPos.input}";
           halign = "center";

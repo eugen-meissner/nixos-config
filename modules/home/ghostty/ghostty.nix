@@ -1,9 +1,8 @@
 { config, ... }:
 let
   palette = import ../palette.nix;
-  ansi = palette.ansi;
-  a = i: "${toString i}=${builtins.substring 1 6 (builtins.elemAt ansi i)}";
-  hex = c: builtins.substring 1 6 c;
+  hex = palette.stripHash;
+  a = i: "${toString i}=${hex (builtins.elemAt palette.ansi i)}";
 in
 {
   programs.ghostty = {

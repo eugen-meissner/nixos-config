@@ -34,11 +34,6 @@
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme.override { color = "green"; };
     };
-    cursorTheme = {
-      name = "Bibata-Modern-Ice";
-      package = pkgs.bibata-cursors;
-      size = 24;
-    };
     gtk4.theme = config.gtk.theme;
   };
 
@@ -46,5 +41,6 @@
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;
     size = 24;
+    gtk.enable = true;
   };
 }

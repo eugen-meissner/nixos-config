@@ -1,4 +1,7 @@
 { ... }:
+let
+  palette = import ../palette.nix;
+in
 {
   # Visual / behaviour settings emitted as hl.config(...) Lua calls.
   xdg.configFile."hypr/hyprland/look_and_feel.lua".text = ''
@@ -13,7 +16,7 @@
     		gaps_out = 0,
     		border_size = 2,
     		col = {
-    			active_border = { colors = { "rgb(9CEEA8)", "rgb(486E4E)" }, angle = 45 },
+    			active_border = { colors = { "rgb(${palette.stripHash palette.fg})", "rgb(${palette.stripHash palette.borderActiveDim})" }, angle = 45 },
     			inactive_border = "0x00000000",
     		},
     	},

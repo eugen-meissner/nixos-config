@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  cursor = config.home.pointerCursor;
+in
 {
   # Global session environment (launched via systemd user environment). These
   # are exported to every process in the graphical session by home-manager, so
@@ -23,7 +26,7 @@
     XDG_SESSION_DESKTOP = "Hyprland";
     SDL_VIDEODRIVER = "wayland";
     CLUTTER_BACKEND = "wayland";
-    GTK_THEME = "Colloid-Green-Dark-Gruvbox";
+    GTK_THEME = config.gtk.theme.name;
     GRIMBLAST_HIDE_CURSOR = 0;
   };
 
@@ -45,9 +48,9 @@
     -- application was launched.
 
     -- Cursor
-    hl.env("XCURSOR_SIZE", "24")
-    hl.env("HYPRCURSOR_SIZE", "24")
-    hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+    hl.env("XCURSOR_SIZE", "${toString cursor.size}")
+    hl.env("HYPRCURSOR_SIZE", "${toString cursor.size}")
+    hl.env("XCURSOR_THEME", "${cursor.name}")
 
     -- Qt / GTK
     hl.env("QT_QPA_PLATFORM", "wayland")

@@ -1,17 +1,3 @@
-:root {
-    --bg-primary: #000000;
-    --bg-secondary: #090E09;
-    --bg-button: #111811;
-    --bg-button-hover: #1A2B1A;
-    --text-primary: #C8E8C8;
-    --text-disabled: #5C665C;
-    --border-color: #243C24;
-    --priority-low: #73AF7B;
-    --priority-normal: #9CEEA8;
-    --priority-critical: #F0716B;
-    --transition-standard: 0.15s ease-in-out;
-}
-
 /* Base styles */
 * {
     outline: none;

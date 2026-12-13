@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  cursor = config.home.pointerCursor;
+in
 {
   # Runs once on hyprland.start, replacing the old exec-once lines. The systemd
   # / dbus session bootstrap (dbus-update-activation-environment +
@@ -20,7 +23,7 @@
     	hl.exec_cmd("wl-paste --watch cliphist store")
     	hl.exec_cmd("kanshi")
     	hl.exec_cmd("udiskie --automount --notify --smart-tray")
-    	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
+    	hl.exec_cmd("hyprctl setcursor ${cursor.name} ${toString cursor.size}")
     	hl.exec_cmd("restore-wallpaper")
     end)
   '';

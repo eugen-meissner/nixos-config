@@ -1,10 +1,10 @@
 { ... }:
 let
   palette = import ../palette.nix;
-  rgba = alpha: "rgba(${palette.fgRgb}, ${alpha})";
+  fgRgba = palette.rgba palette.fgRgb;
 in
 {
-  programs.waybar.style = with palette; ''
+  programs.waybar.style = ''
     * {
       border: none;
       border-radius: 0px;
@@ -17,52 +17,51 @@ in
     }
 
     window#waybar {
-      background: ${bg};
-      border-bottom: 1px solid ${rgba "0.18"};
+      background: ${palette.bg};
+      border-bottom: 1px solid ${fgRgba "0.18"};
     }
 
     tooltip {
-      background: ${bgAlt};
-      border: 1px solid ${rgba "0.2"};
+      background: ${palette.bgAlt};
+      border: 1px solid ${fgRgba "0.2"};
     }
     tooltip label {
       margin: 5px;
-      color: ${fg};
+      color: ${palette.fg};
     }
 
     #workspaces {
       padding-left: 10px;
     }
     #workspaces button {
-      color: ${rgba "0.45"};
+      color: ${fgRgba "0.45"};
       padding: 0 8px;
       margin-right: 6px;
     }
     #workspaces button.empty {
-      color: ${rgba "0.3"};
+      color: ${fgRgba "0.3"};
     }
     #workspaces button.active {
-      color: ${fg};
-      background: ${fg};
-      color: ${bg};
+      background: ${palette.fg};
+      color: ${palette.bg};
     }
     #workspaces button:hover {
-      background: ${rgba "0.12"};
-      color: ${fg};
+      background: ${fgRgba "0.12"};
+      color: ${palette.fg};
     }
 
     #clock {
-      color: ${fg};
+      color: ${palette.fg};
       letter-spacing: 0.08em;
     }
 
     #tray {
       margin-left: 8px;
-      color: ${fg};
+      color: ${palette.fg};
     }
     #tray menu {
-      background: ${bgAlt};
-      border: 1px solid ${fg};
+      background: ${palette.bgAlt};
+      border: 1px solid ${palette.fg};
       padding: 8px;
     }
     #tray menuitem {
@@ -73,7 +72,7 @@ in
       padding-left: 4px;
       padding-right: 4px;
       margin-right: 10px;
-      color: ${fg};
+      color: ${palette.fg};
     }
 
     #wireplumber, #custom-blue-light, #language, #custom-notification {
@@ -81,11 +80,11 @@ in
     }
 
     #custom-blue-light.on {
-      color: ${yellow};
+      color: ${palette.yellow};
     }
 
     #custom-blue-light.off {
-      color: ${fg};
+      color: ${palette.fg};
     }
 
     #custom-blue-light {
@@ -101,7 +100,7 @@ in
 
     #custom-launcher {
       font-size: 20px;
-      color: ${fg};
+      color: ${palette.fg};
       font-weight: bold;
       margin-left: 14px;
       padding-right: 12px;
