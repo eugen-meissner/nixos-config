@@ -5,6 +5,7 @@
   imports = [
     ./options.nix # typed host/capability options
 
+    ./agy.nix # Google Antigravity CLI
     ./blue-light.nix # blue light filter
     ./btop.nix # resource monitor
     ./cava.nix # audio visualizer
