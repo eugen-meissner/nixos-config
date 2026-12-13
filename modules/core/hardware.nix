@@ -1,17 +1,8 @@
-{ pkgs, ... }:
+{ ... }:
 {
   hardware = {
     ledger.enable = true;
-
-    graphics = {
-      enable = true;
-      extraPackages = with pkgs; [
-        intel-media-driver
-        (intel-vaapi-driver.override { enableHybridCodec = true; })
-        libva-vdpau-driver
-        libvdpau-va-gl
-      ];
-    };
+    graphics.enable = true;
+    enableRedistributableFirmware = true;
   };
-  hardware.enableRedistributableFirmware = true;
 }

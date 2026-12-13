@@ -5,14 +5,23 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ./../../modules/core
+    ../../modules/core
+  ];
+
+  # This installation was first created with NixOS 24.05.
+  system.stateVersion = "24.05";
+
+  hardware.graphics.extraPackages = with pkgs; [
+    intel-media-driver
+    (intel-vaapi-driver.override { enableHybridCodec = true; })
+    libva-vdpau-driver
+    libvdpau-va-gl
   ];
 
   environment.systemPackages = with pkgs; [
     acpi
     brightnessctl
     cpupower-gui
-    ffmpeg
     ollamaPackage
     powertop
     yt-dlp
@@ -50,13 +59,6 @@ in
 
       INTEL_GPU_MIN_FREQ_ON_AC = 500;
       INTEL_GPU_MIN_FREQ_ON_BAT = 500;
-      # INTEL_GPU_MAX_FREQ_ON_AC=0;
-      # INTEL_GPU_MAX_FREQ_ON_BAT=0;
-      # INTEL_GPU_BOOST_FREQ_ON_AC=0;
-      # INTEL_GPU_BOOST_FREQ_ON_BAT=0;
-
-      # PCIE_ASPM_ON_AC = "default";
-      # PCIE_ASPM_ON_BAT = "powersupersave";
     };
   };
 
@@ -75,12 +77,9 @@ in
     };
 
     kernelModules = [ "acpi_call" ];
-    extraModulePackages =
-      with config.boot.kernelPackages;
-      [
-        acpi_call
-        cpupower
-      ]
-      ++ [ pkgs.cpupower-gui ];
+    extraModulePackages = with config.boot.kernelPackages; [
+      acpi_call
+      cpupower
+    ];
   };
 }

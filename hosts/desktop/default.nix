@@ -1,8 +1,8 @@
-{ lib, pkgs, ... }:
+{ pkgs, username, ... }:
 {
   imports = [
     ./hardware-configuration.nix
-    ./../../modules/core
+    ../../modules/core
   ];
 
   services.udev.packages = [ pkgs.asdbctl ];
@@ -16,11 +16,11 @@
   services.resolved.enable = true;
 
   # This installation was first created with NixOS 25.05.
-  system.stateVersion = lib.mkForce "25.05";
+  system.stateVersion = "25.05";
 
   # Mesa provides the desktop OpenGL/Vulkan stack. ROCm's ICD allows
   # compute applications to use the AMD GPU as well.
-  hardware.graphics.extraPackages = lib.mkForce [
+  hardware.graphics.extraPackages = [
     pkgs.rocmPackages.clr.icd
   ];
 
@@ -47,7 +47,7 @@
     after = [ "mnt-data.mount" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.coreutils}/bin/install -d -m 0755 -o em -g users /mnt/data /mnt/data/SteamLibrary";
+      ExecStart = "${pkgs.coreutils}/bin/install -d -m 0755 -o ${username} -g users /mnt/data /mnt/data/SteamLibrary";
       RemainAfterExit = true;
     };
   };
