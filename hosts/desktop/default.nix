@@ -57,6 +57,7 @@
     hyprlock.layout = "desktop";
     waybar = {
       showDisk = true;
+      showVpn = true;
       studioDisplayBrightness = true;
     };
     btop.rocmSupport = true;

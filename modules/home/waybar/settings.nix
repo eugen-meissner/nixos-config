@@ -8,6 +8,112 @@ let
   palette = import ../palette.nix;
   waybarCfg = config.my.waybar;
   studioDisplaySignal = 8;
+  vpnSignal = 9;
+  vpnWidget = lib.getExe (
+    pkgs.writeShellApplication {
+      name = "waybar-vpn";
+      runtimeInputs = with pkgs; [
+        jq
+        libnotify
+        networkmanager
+        procps
+        util-linux
+      ];
+      text = ''
+        state_file="''${XDG_RUNTIME_DIR:-/tmp}/waybar-vpn.state"
+        lock_file="''${XDG_RUNTIME_DIR:-/tmp}/waybar-vpn.lock"
+
+        signal_waybar() {
+          pkill -RTMIN+${toString vpnSignal} -u "$UID" -x 'waybar|\.waybar-wrapped' || true
+        }
+
+        get_active_vpn() {
+          local type state name
+          while IFS=: read -r type state name; do
+            if [[ "$type" == "vpn" ]]; then
+              printf '%s\t%s\n' "$state" "''${name//\\:/:}"
+              return 0
+            fi
+          done < <(nmcli -t -f TYPE,STATE,NAME connection show --active 2>/dev/null || true)
+          return 1
+        }
+
+        get_default_vpn() {
+          local config_file="''${XDG_CONFIG_HOME:-$HOME/.config}/waybar-vpn"
+          if [[ -r "$config_file" ]]; then
+            local configured
+            IFS= read -r configured < "$config_file" || true
+            if [[ -n "$configured" ]]; then
+              printf '%s\n' "$configured"
+              return 0
+            fi
+          fi
+
+          local type name
+          while IFS=: read -r type name; do
+            if [[ "$type" == "vpn" ]]; then
+              printf '%s\n' "''${name//\\:/:}"
+              return 0
+            fi
+          done < <(nmcli -t -f TYPE,NAME connection show 2>/dev/null || true)
+          return 1
+        }
+
+        emit_json() {
+          local text="$1" tooltip="$2" class="$3"
+          jq -nc --arg text "$text" --arg tooltip "$tooltip" --arg class "$class" \
+            '{text: $text, tooltip: $tooltip, class: $class}'
+        }
+
+        case "''${1:-status}" in
+          status)
+            if [[ -f "$state_file" ]]; then
+              IFS=$'\t' read -r pending_action pending_name < "$state_file" || true
+              if [[ -n "''${pending_action:-}" ]]; then
+                emit_json "󰖂" "VPN: ''${pending_name:-VPN} (''${pending_action}...)" "connecting"
+                exit 0
+              fi
+            fi
+
+            if active=$(get_active_vpn); then
+              IFS=$'\t' read -r state name <<< "$active"
+              if [[ "$state" == "activated" ]]; then
+                emit_json "󰒘" "VPN: $name (connected)"$'\n'"Click to disconnect · Right-click for editor" "connected"
+              else
+                emit_json "󰖂" "VPN: $name ($state...)" "connecting"
+              fi
+            elif name=$(get_default_vpn); then
+              emit_json "󰦞" "VPN: $name (disconnected)"$'\n'"Click to connect · Right-click for editor" "disconnected"
+            else
+              emit_json "󰦞" $'No VPN profile configured\nRight-click for NetworkManager editor' "disconnected"
+            fi
+            ;;
+          toggle)
+            exec 9>"$lock_file"
+            flock -n 9 || exit 0
+            trap 'rm -f "$state_file"; signal_waybar' EXIT
+
+            if active=$(get_active_vpn); then
+              IFS=$'\t' read -r _ name <<< "$active"
+              printf 'disconnecting\t%s\n' "$name" > "$state_file"
+              signal_waybar
+              if ! err=$(nmcli connection down "$name" 2>&1); then
+                notify-send -u normal "VPN" "Failed to disconnect $name: $err" || true
+              fi
+            elif name=$(get_default_vpn); then
+              printf 'connecting\t%s\n' "$name" > "$state_file"
+              signal_waybar
+              if ! err=$(nmcli connection up "$name" 2>&1); then
+                notify-send -u critical "VPN" "Failed to connect $name: $err" || true
+              fi
+            else
+              notify-send -u normal "VPN" "No NetworkManager VPN profile found." || true
+            fi
+            ;;
+        esac
+      '';
+    }
+  );
   studioDisplayBrightness = lib.getExe (
     pkgs.writeShellApplication {
       name = "studio-display-brightness";
@@ -72,6 +178,7 @@ in
         "custom/blue-light"
         "network"
       ]
+      ++ lib.optional waybarCfg.showVpn "custom/vpn"
       ++ lib.optional waybarCfg.showBattery "battery"
       ++ [
         "hyprland/language"
@@ -191,6 +298,20 @@ in
       format-time = "{H}h{M}m";
       tooltip = true;
       tooltip-format = "{time}";
+    };
+  }
+  // lib.optionalAttrs waybarCfg.showVpn {
+    "custom/vpn" = {
+      return-type = "json";
+      format = "{}";
+      align = 0.5;
+      justify = "center";
+      exec = "${vpnWidget} status";
+      interval = 3;
+      signal = vpnSignal;
+      exec-on-event = false;
+      on-click = "${vpnWidget} toggle";
+      on-click-right = "nm-connection-editor";
     };
   }
   // lib.optionalAttrs waybarCfg.studioDisplayBrightness {

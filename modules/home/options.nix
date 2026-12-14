@@ -19,6 +19,7 @@
     waybar = {
       showDisk = lib.mkEnableOption "disk usage widget in waybar";
       showBattery = lib.mkEnableOption "battery widget in waybar";
+      showVpn = lib.mkEnableOption "NetworkManager VPN status and toggle widget in waybar";
       studioDisplayBrightness = lib.mkEnableOption "Apple Studio Display brightness widget in waybar";
     };
 

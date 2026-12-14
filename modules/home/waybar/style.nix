@@ -68,7 +68,7 @@ in
       padding: 1px;
     }
 
-    #wireplumber, #custom-studio-display-brightness, #custom-blue-light, #network, #disk, #battery, #language, #custom-notification, #custom-power-menu {
+    #wireplumber, #custom-studio-display-brightness, #custom-blue-light, #network, #custom-vpn, #disk, #battery, #language, #custom-notification, #custom-power-menu {
       padding-left: 4px;
       padding-right: 4px;
       margin-right: 10px;
@@ -91,6 +91,24 @@ in
       min-width: 24px;
       padding-left: 0;
       padding-right: 0;
+    }
+
+    #custom-vpn {
+      min-width: 24px;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    #custom-vpn.connected {
+      color: ${palette.cyan};
+    }
+
+    #custom-vpn.connecting {
+      color: ${palette.yellow};
+    }
+
+    #custom-vpn.disconnected {
+      color: ${palette.textDisabled};
     }
 
     #custom-power-menu {

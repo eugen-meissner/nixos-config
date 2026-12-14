@@ -17,6 +17,7 @@
     teamspeak6-client
     transmission_4-gtk
     thunderbird
+    pkgs.unstable.zoom-us
   ];
 
   xdg.configFile."retroarch/system/PPSSPP/assets".source = "${pkgs.ppsspp}/share/ppsspp/assets";

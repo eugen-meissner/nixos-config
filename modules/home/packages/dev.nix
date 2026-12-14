@@ -28,7 +28,6 @@ in
     rust-analyzer
     rustfmt
     clippy
-    pkgs.local.claude-code
     pkgs.unstable.opencode
     nodejs_latest
     prettier

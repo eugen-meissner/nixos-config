@@ -1,4 +1,4 @@
-inputs: final: prev: {
+inputs: final: _prev: {
   unstable = import inputs.nixpkgs-unstable {
     system = final.stdenv.hostPlatform.system;
     config.allowUnfree = true;
@@ -6,9 +6,6 @@ inputs: final: prev: {
 
   local = {
     antigravity-cli = final.callPackage ../pkgs/antigravity-cli.nix { };
-    claude-code = final.callPackage ../pkgs/claude-code.nix {
-      inherit (prev) claude-code;
-    };
     codex = final.callPackage ../pkgs/codex.nix { };
     cursor-agent-cli = final.callPackage ../pkgs/cursor-agent-cli.nix { };
     superfile = final.callPackage ../pkgs/superfile.nix {
