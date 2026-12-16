@@ -73,6 +73,34 @@
     hl.window_rule({ match = { title = "^(Confirm to replace files)$" }, float = true })
     hl.window_rule({ match = { title = "^(File Operation Progress)$" }, float = true })
 
+    -- Zoom: float all auxiliary windows/overlays so Hyprland stops tiling them
+    hl.window_rule({ match = { class = "^([Zz]oom.*)$" }, float = true })
+    hl.window_rule({
+      match = {
+        class = "^([Zz]oom.*)$",
+        title = "^(Zoom Workplace|Zoom Meeting|Meeting|.*'s Zoom Meeting)$",
+      },
+      tile = true,
+    })
+    hl.window_rule({
+      match = {
+        class = "^([Zz]oom.*)$",
+        title = "^(|zoom|as_toolbar|annotate_toolbar|Annotation - Zoom|cpt_frame_xcb_window)$",
+      },
+      border_size = 0,
+      no_shadow = true,
+      no_blur = true,
+      no_anim = true,
+      no_initial_focus = true,
+    })
+    hl.window_rule({
+      match = {
+        class = "^([Zz]oom.*)$",
+        title = "^(menu window|sub menu window|confirm window)$",
+      },
+      stay_focused = true,
+    })
+
     -- Fully hide the xwayland video bridge window
     hl.window_rule({ match = { class = "^(xwaylandvideobridge)$" }, opacity = "0.0 override 0.0 override 0.0 override" })
     hl.window_rule({ match = { class = "^(xwaylandvideobridge)$" }, no_anim = true })
