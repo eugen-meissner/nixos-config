@@ -56,6 +56,7 @@
 
   home.packages = with pkgs; [
     gh
+    glab
     serie
   ];
 
