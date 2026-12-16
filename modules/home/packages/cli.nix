@@ -14,6 +14,7 @@
     tldr
 
     ## Tools / useful cli
+    acli # Atlassian CLI
     swappy # snapshot editing tool
     tdf # cli pdf viewer
     tokei # project line counter
